@@ -1,1 +1,40 @@
-<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>QA IntelliTrack</title>\n    <script>\n    function generateEscalationID() {\n        return 'ESC-' + Math.floor(Math.random() * 1000000);\n    }\n    function validateForm() {\n        const form = document.forms[0];\n        const email = form['email'].value;\n        const incidentDetails = form['incidentDetails'].value;\n        if (!email.includes('@') || email === '') {\n            alert('Please enter a valid email.');\n            return false;\n        }\n        if (incidentDetails === '') {\n            alert('Incident details cannot be empty.');\n            return false;\n        }\n        return true;\n    }\n    function handleSubmit(event) {\n        event.preventDefault();\n        if (validateForm()) {\n            const escalationID = generateEscalationID();\n            alert('Form submitted!\nEscalation ID: ' + escalationID);\n            // Here, you would code to send the form data to your backend.\n        }\n    }\n    </script>\n</head>\n<body>\n    <h1>QA IntelliTrack Tool</h1>\n    <form onsubmit="handleSubmit(event)">\n        <label for="employeeName">Employee Name:</label>\n        <input type="text" id="employeeName" name="employeeName" required>\n        <br>\n        <label for="email">Email:</label>\n        <input type="email" id="email" name="email" required>\n        <br>\n        <label for="incidentDetails">Incident Details:</label>\n        <textarea id="incidentDetails" name="incidentDetails" required></textarea>\n        <br>\n        <button type="submit">Submit</button>\n    </form>\n</body>\n</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA IntelliTrack Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>QA IntelliTrack</h1>
+        <nav>
+            <ul>
+                <li><a href="#landing">Landing Page</a></li>
+                <li><a href="#incidents">Incident Details</a></li>
+                <li><a href="#summary">Email Summary</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="landing">
+            <h2>Landing Page</h2>
+            <p>Welcome to the QA IntelliTrack application.</p>
+            <form id="incident-form">
+                <label for="employee">Employee:</label>
+                <input type="text" id="employee" name="employee" required>
+                <button type="submit">Submit Incident</button>
+            </form>
+        </section>
+        <section id="incidents">
+            <h2>Incident Details</h2>
+            <!-- Incident details will be dynamically displayed here -->
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 QA IntelliTrack</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
